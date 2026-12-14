@@ -266,6 +266,8 @@
     color: var(--accent-soft);
   }
   .contact-line a { color: var(--accent-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+  .contact-line.alt { margin-top: 1.6em; font-size: 12px; opacity: 0.85; }
+  .contact-line.alt + .contact-line { margin-top: 0.8em; }
   .contact-line a:hover { border-bottom-color: var(--accent-soft); }
 
   /* ---------- FOOTER / BIO ---------- */
@@ -419,6 +421,10 @@
     <h2>Tell me about your event — I'll tell you if I'm the right fit.</h2>
     <p>No pitch. A conversation about what your client actually needs.</p>
     <a class="btn" href="mailto:mike.perz@groupsbymike.com?subject=Tell%20me%20about%20your%20event">Tell me about your event</a>
+    <div class="contact-line alt">
+      If the button above doesn’t open your mail app: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mike.perz@groupsbymike.com&su=Tell%20me%20about%20your%20event" target="_blank" rel="noopener">Compose in Gmail</a>
+      &nbsp;·&nbsp; <a href="#" id="copyEmail">Copy my email</a>
+    </div>
     <div class="contact-line">
       <a href="mailto:mike.perz@groupsbymike.com">mike.perz@groupsbymike.com</a> &nbsp;·&nbsp; <a href="tel:+12242449617">+1 (224) 244-9617</a>
     </div>
@@ -452,6 +458,19 @@
       }
     });
   });
+
+  // --- Copy email fallback ---
+  const copyLink = document.getElementById('copyEmail');
+  if (copyLink) {
+    copyLink.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const email = 'mike.perz@groupsbymike.com';
+      const done = () => { copyLink.textContent = 'Copied'; setTimeout(() => copyLink.textContent = 'Copy my email', 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done, () => { window.prompt('Copy this address:', email); });
+      } else { window.prompt('Copy this address:', email); }
+    });
+  }
 </script>
 </body>
 </html>
