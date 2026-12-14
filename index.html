@@ -190,6 +190,38 @@
   }
   .logistics strong { color: var(--ink); font-weight: 600; }
 
+  /* ---------- RECENTLY ---------- */
+  .session { padding: 1.8em 0; border-top: 1px solid var(--line); }
+  .session:first-of-type { border-top: none; padding-top: 0.6em; }
+  .session:last-child { padding-bottom: 0; }
+  .session .meta {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8em;
+  }
+  .session h3 { font-size: 1.5rem; margin-bottom: 0.5em; }
+  .session p { margin: 0 0 1em; color: var(--ink-soft); font-size: 1rem; }
+  .session .with {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .session .with a, .session .more {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-soft);
+    transition: color 0.25s, border-color 0.25s;
+  }
+  .session .with a:hover, .session .more:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .session .more {
+    font-family: var(--sans);
+    font-size: 14px;
+    letter-spacing: 0.03em;
+  }
+
   /* ---------- INFLUENCES ---------- */
   .influences p { color: var(--ink-soft); }
   .influences .names { color: var(--ink); font-style: italic; }
@@ -307,6 +339,7 @@
     <div class="nav-links">
       <a href="#story">the story</a>
       <a href="#room">in the room</a>
+      <a href="#recently">recently</a>
       <a href="#approach">approach</a>
       <a href="#fit">fit</a>
       <a href="#contact">get in touch</a>
@@ -367,6 +400,29 @@
   </p>
 </section>
 
+<section id="recently" class="wrap reveal">
+  <div class="kicker">Recently</div>
+  <h2>Out in the world, with other facilitators.</h2>
+
+  <!-- Add future sessions by copying this <article> block above or below it -->
+  <article class="session">
+    <div class="meta">October 21, 2026 · Applied Improvisation Network · Rimini, Italy</div>
+    <h3>Walking Around the Story</h3>
+    <p>
+      I co-led a four-hour morning session on imagining other people's perspectives through storytelling and listening.
+      What stories do we hold about ourselves, our experiences with others, and our past? Can the certainty of
+      those stories loosen when we speak them aloud and use our imagination to walk around them? We practiced
+      listening to people we might disagree with, looking for new interpretations and common ground.
+    </p>
+    <p class="with">
+      Co-facilitated with
+      <a href="https://www.appliedimprovisationnetwork.org/italy-program#LucyYoung" target="_blank" rel="noopener">Lucy Young</a>.
+      <a href="https://www.appliedimprovisationnetwork.org/italy-program#MikePerz" target="_blank" rel="noopener">About me at AIN</a>.
+    </p>
+    <a class="more" href="https://www.appliedimprovisationnetwork.org/learning-journeys-rimini#LJ3" target="_blank" rel="noopener">See the session listing →</a>
+  </article>
+</section>
+
 <section id="approach" class="wrap influences reveal">
   <div class="kicker">What I'm drawing on</div>
   <p>
@@ -398,7 +454,7 @@
       <h2>What I will do</h2>
       <ul>
         <li>Work as a contributor, breakout lead, or the person running the whole thing</li>
-        <li>Sit comfortably alongside other facilitators</li>
+        <li>Sit comfortably alongside other facilitators (<a href="#recently" style="color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent-soft);">most recently, at the Applied Improvisation Network</a>)</li>
         <li>Be honest about whether what I do fits what your client needs</li>
       </ul>
     </div>
