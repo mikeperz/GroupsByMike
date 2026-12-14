@@ -222,10 +222,6 @@
     letter-spacing: 0.03em;
   }
 
-  /* ---------- INFLUENCES ---------- */
-  .influences p { color: var(--ink-soft); }
-  .influences .names { color: var(--ink); font-style: italic; }
-
   /* ---------- WON'T / WILL ---------- */
   .boundaries { display: grid; gap: 40px; }
   @media (min-width: 700px) { .boundaries { grid-template-columns: 1fr 1fr; gap: 56px; } }
@@ -274,6 +270,7 @@
 
   /* ---------- FOOTER / BIO ---------- */
   .footer { padding: 56px 0; }
+  .closing { text-align: center; font-style: italic; color: var(--accent); font-size: 1.15rem; margin: 0 0 2em; }
   .bio {
     display: flex;
     gap: 24px;
@@ -295,38 +292,8 @@
     object-position: center 35%;
   }
 
-  /* ---------- NOTICING PROMPT (JS) ---------- */
-  .noticing {
-    position: fixed;
-    bottom: 24px; right: 24px;
-    z-index: 60;
-    max-width: 260px;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--sans);
-    font-size: 13px;
-    line-height: 1.5;
-    padding: 16px 18px;
-    border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.18);
-    transform: translateY(140%);
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .noticing.show { transform: translateY(0); }
-  .noticing button {
-    position: absolute; top: 8px; right: 10px;
-    background: none; border: none; color: var(--accent-soft);
-    cursor: pointer; font-size: 15px; line-height: 1; padding: 4px;
-  }
-  .noticing .prompt { color: var(--accent-soft); font-style: italic; margin-top: 6px; display: block; }
-
-  /* reveal on scroll */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.8s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-
   @media (prefers-reduced-motion: reduce) {
     .pair i { animation: none; }
-    .reveal { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
   }
 </style>
@@ -337,10 +304,8 @@
   <div class="nav-inner">
     <a href="#top" class="nav-brand">Groups by <span>Mike</span></a>
     <div class="nav-links">
-      <a href="#story">the story</a>
       <a href="#room">in the room</a>
       <a href="#recently">recently</a>
-      <a href="#approach">approach</a>
       <a href="#fit">fit</a>
       <a href="#contact">get in touch</a>
     </div>
@@ -360,7 +325,7 @@
   </p>
 </header>
 
-<section id="story" class="story reveal">
+<section id="story" class="story">
   <div class="wrap">
     <div class="kicker">The story I keep coming back to</div>
     <p class="big">
@@ -372,7 +337,7 @@
   </div>
 </section>
 
-<section id="room" class="wrap reveal">
+<section id="room" class="wrap">
   <div class="kicker">What happens in the room</div>
   <h2>Simple on purpose.</h2>
   <ol class="steps">
@@ -400,7 +365,7 @@
   </p>
 </section>
 
-<section id="recently" class="wrap reveal">
+<section id="recently" class="wrap">
   <div class="kicker">Recently</div>
   <h2>Out in the world, with other facilitators.</h2>
 
@@ -423,20 +388,7 @@
   </article>
 </section>
 
-<section id="approach" class="wrap influences reveal">
-  <div class="kicker">What I'm drawing on</div>
-  <p>
-    I'm a <strong>Certified InterPlay Leader</strong>. My work is informed by InterPlay's ideas about story and play,
-    <span class="names">Tim Gallwey's <em>Inner Game</em></span> approach to noticing what's actually happening,
-    and <span class="names">Peter Block's</span> thinking on community and belonging.
-  </p>
-  <p>
-    I hold these ideas proudly — and I hold them loosely. The session is not a lecture about any of them.
-    It's an experience of them.
-  </p>
-</section>
-
-<section id="fit" class="wrap reveal">
+<section id="fit" class="wrap">
   <div class="kicker">Where I fit</div>
   <div class="boundaries">
     <div class="won't">
@@ -474,74 +426,18 @@
 </section>
 
 <footer class="footer wrap">
+  <p class="closing">What did you notice?</p>
   <div class="bio">
     <img class="headshot" src="mike-perz-headshot.jpg" alt="Mike Perz" width="72" height="72">
     <div>
-      <strong style="color:var(--ink);">Mike Perz</strong> — Certified InterPlay Leader. Bio coming soon.
+      <strong style="color:var(--ink);">Mike Perz</strong> — Certified InterPlay Leader. My work draws on
+      InterPlay's ideas about story and play, Tim Gallwey's <em>Inner Game</em>, and Peter Block's thinking on
+      community and belonging. I hold these ideas proudly — and loosely. The session is an experience of them, not a lecture.
     </div>
   </div>
 </footer>
 
-<!-- Noticing prompt: a gentle, dismissible nudge that echoes the session's core move -->
-<div class="noticing" id="noticing" role="status" aria-live="polite">
-  <button aria-label="Dismiss" onclick="document.getElementById('noticing').classList.remove('show')">×</button>
-  <div>Before you go —</div>
-  <span class="prompt" id="promptText">What did you notice?</span>
-</div>
-
 <script>
-  // --- Reveal sections on scroll (soft, quiet) ---
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => io.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add('in'));
-  }
-
-  // --- Noticing prompt appears after the visitor has read a while ---
-  const noticing = document.getElementById('noticing');
-  const promptText = document.getElementById('promptText');
-  const prompts = [
-    'What did you notice?',
-    'What did you notice — in yourself?',
-    'What did you notice — in the room?',
-    'What didn’t you know before you got here?'
-  ];
-  let pIndex = 0;
-  let shown = false;
-
-  function showNoticing() {
-    if (shown) return;
-    shown = true;
-    promptText.textContent = prompts[pIndex % prompts.length];
-    noticing.classList.add('show');
-    // rotate the prompt slowly while visible
-    const rot = setInterval(() => {
-      if (!noticing.classList.contains('show')) { clearInterval(rot); return; }
-      pIndex++;
-      promptText.textContent = prompts[pIndex % prompts.length];
-    }, 5000);
-  }
-
-  // Trigger once the visitor has scrolled past the story (they've read something real)
-  const story = document.getElementById('story');
-  if ('IntersectionObserver' in window && story) {
-    const so = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          setTimeout(showNoticing, 3500);
-          so.unobserve(story);
-        }
-      });
-    }, { threshold: 0.4 });
-    so.observe(story);
-  }
-
   // --- Smooth anchor offset for sticky nav ---
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', (ev) => {
