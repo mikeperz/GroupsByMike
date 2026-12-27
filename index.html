@@ -233,7 +233,7 @@
     font-size: 1rem;
     color: var(--ink-soft);
   }
-  .won't li::before { content: "—"; position: absolute; left: 0; color: var(--accent-soft); }
+  .wont li::before { content: "—"; position: absolute; left: 0; color: var(--accent-soft); }
   .will li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-size: 0.85em; top: 0.72em; }
 
   /* ---------- CTA ---------- */
@@ -294,6 +294,10 @@
     object-position: center 35%;
   }
 
+  /* .wrap was cancelling section spacing, and .hero/.footer were cancelling side margins */
+  section.wrap { padding: 64px 24px; }
+  .hero.wrap, .footer.wrap { padding-left: 24px; padding-right: 24px; }
+
   @media (prefers-reduced-motion: reduce) {
     .pair i { animation: none; }
     html { scroll-behavior: auto; }
@@ -319,8 +323,8 @@
   <div class="kicker">Sessions that build connection</div>
   <h1>What We <span class="amp">Didn't</span> Know</h1>
   <p class="tagline">
-    I run sessions where people share, listen, and notice — in pairs, then in groups.
-    Connection first. Collaboration follows.
+    We need each other to do good work. I run sessions where people share, listen, and notice,
+    in pairs and then in groups.
   </p>
   <p class="promise">
     People learn things about each other<br>they wouldn't have found out otherwise.
@@ -339,6 +343,16 @@
   </div>
 </section>
 
+<section id="why" class="wrap">
+  <div class="kicker">Why this matters</div>
+  <h2>No one does this alone.</h2>
+  <p>
+    “Self-made” is a story we tell. I depend on my co-facilitator, on the person who listens to me,
+    and on the partner who leads while I follow. I think that's beautiful.
+  </p>
+  <p>In these sessions, people get to feel it, not just hear about it.</p>
+</section>
+
 <section id="room" class="wrap">
   <div class="kicker">What happens in the room</div>
   <h2>Simple on purpose.</h2>
@@ -346,6 +360,10 @@
     <li>
       <h3>Pairs</h3>
       <p>People partner up and share. Listening is the work.</p>
+    </li>
+    <li>
+      <h3>Choice</h3>
+      <p>You decide what to share and what to keep. A real no makes a real yes possible.</p>
     </li>
     <li>
       <h3>Noticing</h3>
@@ -393,7 +411,7 @@
 <section id="fit" class="wrap">
   <div class="kicker">Where I fit</div>
   <div class="boundaries">
-    <div class="won't">
+    <div class="wont">
       <h2>What I won't do</h2>
       <ul>
         <li>Forced fun</li>
